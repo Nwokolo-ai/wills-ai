@@ -266,7 +266,7 @@ RULES FOR YOUR ANALYSIS:
 4. CONFLICT = HOLD: If the technicals disagree with the Volume Profile, or if the HTF disagrees with LTF, you MUST output HOLD.
 5. NEWS FILTER: If a High Impact event is pending (Actual is missing), DO NOT trade. Output HOLD.
 6. RISK PROTOCOL: Your Stop Loss must be placed behind a recent swing high/low or the POC/ orderblock/1 ATR. 
-7. BEHAVIOR: perfect analysis, don't make wrong decisions 
+7. BEHAVIOR: perfect analysis, don't make wrong decisions that will cause a lost
 8. STRICT FORMATTING: At the VERY END of your response, you MUST output the trade levels EXACTLY in this format (replace X with numbers). If the signal is HOLD, put "0" for all numbers:
 ---TRADE LEVELS---
 ENTRY: X
@@ -280,7 +280,7 @@ TP: X`;
       method: 'POST', 
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${mistralKey}` },
       body: JSON.stringify({ 
-        model: 'open-mixtral-8x7b',
+        model: 'open-mistral-7b',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt }
